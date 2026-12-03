@@ -2,23 +2,24 @@
 import { useEffect, useRef, useState } from "react";
 import { useLenis } from "lenis/react";
 import BannerSection from "./BannerSection";
-import LatestProjectSection from "./LatestProjectSection";
+// import LatestProjectSection from "./LatestProjectSection";
 // import ServiceSection from "./ServiceSeection";
 import ContactSection from "./ContactSection";
-import AboutSection from "./AboutSection";
+// import AboutSection from "./AboutSection";
 // import AboutMidSection from  "./AboutMidSection";
 import HistoryPortoSection from "./HistoryPortoSection";
 
-import MotoSection from "./MotoSection";
+// import MotoSection from "./MotoSection";
+import LongContentSection from "./LongContentSection";
 // import GameSection from "./GameSection";
 
 const SECTIONS = [
     { id: "banner", label: "Banner", content: <BannerSection /> },
-    { id: "about", label: "About", content: <AboutSection /> },
-    { id: "projects", label: "Latest Project", content: <LatestProjectSection /> },
+    { id: "about", label: "About", content: <LongContentSection /> },
+    // { id: "projects", label: "Latest Project", content: <LatestProjectSection /> },
     // { id: "about-mid", label: "About Mid", content: <AboutMidSection /> },
     // { id: "services", label: "Services", content: <ServiceSection /> },
-    { id: "moto", label: "Moto", content: <MotoSection /> },
+    // { id: "moto", label: "Moto", content: <MotoSection /> },
     { id: "history", label: "History", content: <HistoryPortoSection /> },
     { id: "contact", label: "Contact", content: <ContactSection /> },
     // { id: "game", label: "Game", content: <GameSection /> },
