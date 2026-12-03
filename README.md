@@ -34,3 +34,11 @@ You can check out [the Next.js GitHub repository](https://github.com/vercel/next
 The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
 
 Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+
+
+rainoutside isn't a brand yet. It's a one-person project by Rafi, a front-end developer who's working his way toward full-stack and, someday, game development. For now it's a place to build in the open, try ideas, and learn by shipping them.
+
+Rafi loves anything visual, but he'll tell you he's bad at design, so most of what you see here is trial, error, and a lot of reference tabs. What keeps it moving is one word: process. Like rain, it's sometimes slow, sometimes quick, and sometimes hard. It doesn't always look good while it's falling, but things grow anyway.
+
+
+Process, like rain. Slow, quick, or hard, it all adds up.

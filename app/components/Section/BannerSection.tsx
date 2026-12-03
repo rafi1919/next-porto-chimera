@@ -18,7 +18,7 @@ export default function BannerSection() {
                     {/* ───────── TOP ───────── */}
 
             <div className="relative z-10 col-start-1 row-start-1 flex items-start md:pr-6 md:pt-4">
-                <h1 className="max-w-xl text-diamond-black">
+                <h1 className="tagline text-diamond-black">
                     Same sky
                     <br />
                     Different story
@@ -26,9 +26,6 @@ export default function BannerSection() {
             </div>
 
             <div className="col-start-2 row-start-1 hidden rounded-t-[2.5rem] bg-diamond-400 md:block" />
-
-            {/* Inverted corner — blue square with a quarter-circle cut out of its
-                top-left, so the step down to the center band reads as a concave curve. */}
             <div
                 aria-hidden
                 className="col-start-1 row-start-1 hidden size-10 self-end justify-self-end bg-[radial-gradient(circle_2.5rem_at_top_left,transparent_2.5rem,var(--color-diamond-400)_2.5rem)] md:block"
@@ -73,18 +70,8 @@ export default function BannerSection() {
             />
 
             <div className="@container relative z-10 col-start-1 row-start-3 md:col-start-2 md:pl-6 md:pb-4">
-                {/* Sized in cqi, not vw: this cell is full-width in the stacked layout and
-                    HALF-width from md (it moves to col-start-2), so no viewport-based
-                    expression can grow monotonically across that break — the old
-                    `clamp(2rem,10vw,5rem) md:text-5xl` actually shrank the wordmark at
-                    768px. 10.5cqi is ~96% of the container at every width.
-                    A <p>, not a heading: this is the logotype, not a section label — the
-                    h1 above already owns this section. */}
-                <p className="flex items-end gap-3 text-[clamp(2rem,10.5cqi,6rem)] font-bold text-diamond-black">
+                <p className="logo flex items-end gap-3 text-[clamp(2rem,8.5cqi,6rem)] text-diamond-black">
                     RAINOUTSIDE
-                    {/* `em` inherits the wordmark's font-size, which is now container-driven,
-                        so the globe tracks the text with no breakpoints to fall out of sync. */}
-
                     <Image
                         src="/icon/hud-flat-globe.svg"
                         alt=""

@@ -16,7 +16,7 @@
   --color-diamond-black: #0B0F22;
 
   --color-background: var(--color-diamond-50);
-  --font-sans: var(--font-geist-sans);
+  --font-sans: var(--font-archivo);
   --font-mono: var(--font-geist-mono);
 
   /* HUD eyebrow. 0.75rem is the hard floor — nothing on this site goes below
@@ -60,4 +60,28 @@
   h1 { font-size: clamp(1.875rem, 0.95rem + 4.1vw, 4.5rem); }
   h2 { font-size: clamp(1.75rem,  1.1rem  + 2.7vw, 3rem);    }
   h3 { font-size: 1.25rem; }
+}
+
+/* Banner display type. Components layer: beats the h1 base rule, loses to utilities.
+   Width via font-variation-settings, so it needs the wdth axis loaded in layout.tsx. */
+@layer components {
+  /* "Same sky / Different story" */
+  .tagline {
+    font-family: var(--font-archivo), system-ui, sans-serif;
+    font-weight: 800;
+    font-variation-settings: "wdth" 100;
+    font-size: clamp(2rem, 5.2vw, 4.5rem);
+    line-height: 0.95;
+    letter-spacing: -0.02em;
+  }
+
+  /* RAINOUTSIDE wordmark. Size lives in the JSX (cqi), not here. */
+  .logo {
+    font-family: var(--font-archivo), system-ui, sans-serif;
+    font-weight: 900;
+    font-variation-settings: "wdth" 125;
+    line-height: 1;
+    letter-spacing: -0.01em;
+    text-transform: uppercase;
+  }
 }

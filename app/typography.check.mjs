@@ -93,6 +93,7 @@ const PAIRS = [
     ["diamond-600", 1.0, "diamond-50", 4.5],  // AboutSection highlight
     ["diamond-900", 1.0, "diamond-50", 4.5],  // body ink
     ["diamond-900", 1.0, "cyan-300", 4.5],    // Badge chip on its palest variant
+    ["diamond-50", 1.0, "diamond-black", 4.5], // Badge "black" fallback, inverted ink
 ];
 for (const [fg, alpha, bg, min] of PAIRS) {
     const r = ratio(over(PALETTE[fg], PALETTE[bg], alpha), rgb(PALETTE[bg]));
