@@ -4,7 +4,9 @@ import { useEffect, useRef, type CSSProperties, type ReactNode } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useLenis } from "lenis/react";
+import Link from "next/link";
 import { type Project } from "../TicketCard";
+import { Arrow } from "../Arrow";
 import projectData from "@/public/data/project_data.json";
 
 gsap.registerPlugin(ScrollTrigger);
@@ -25,6 +27,8 @@ const pad = (i: number) => String(i + 1).padStart(2, "0");
 /** 4 vertical lines, 25% apart, so the 3 gaps between them hold the 3 steps. */
 const VLINES = 4;
 const VGAP = 0.25;
+/** Phones: lines start flat, this fraction of stage height apart. Keep equal to the 30% in the steps' top calc. */
+const MGAP = 0.3;
 /** How far each half of an act-3 line travels, as a fraction of stage width. */
 const SPLIT = 0.42;
 
@@ -54,12 +58,14 @@ export default function LongContentSection() {
             {
                 // isMobile is unused but required: gsap.matchMedia's object form only runs the
                 // callback when at least one query matches (see AboutSection).
-                isDesktop: "(min-width: 1024px)",
-                isMobile: "(max-width: 1023px)",
+                // 768 = Tailwind md, the same switch the step markup uses.
+                isWide: "(min-width: 768px)",
+                isMobile: "(max-width: 767px)",
                 reduce: "(prefers-reduced-motion: reduce)",
             },
             (ctx) => {
-                if ((ctx.conditions as { reduce: boolean }).reduce) return; // motion-reduce: classes own the static layout
+                const { isWide, reduce } = ctx.conditions as { isWide: boolean; reduce: boolean };
+                if (reduce) return; // motion-reduce: classes own the static layout
 
                 // Stage is --stage tall, not 100vh — measure it, don't read innerHeight.
                 // getBoundingClientRect, not clientHeight: --stage can be fractional and a
@@ -71,22 +77,23 @@ export default function LongContentSection() {
                 /* ---- Act 1: draw, text, rotate flat ---- */
                 const lines = $("[data-vline]");
                 const steps = $("[data-step]");
-                gsap.set(lines, { xPercent: -50, yPercent: -50, x: (i) => (i - (VLINES - 1) / 2) * VGAP * W() });
-
-                let done = false;
-                const setDone = (d: boolean) => {
-                    if (d === done) return;
-                    done = d;
-                    gsap.set(list, { autoAlpha: d ? 1 : 0 });
-                    gsap.set(stage1, { autoAlpha: d ? 0 : 1 });
-                };
+                if (isWide) {
+                    gsap.set(lines, { xPercent: -50, yPercent: -50, x: (i) => (i - (VLINES - 1) / 2) * VGAP * W() });
+                } else {
+                    // Phones: lines are already flat, a quarter stage apart. -90 (not 90) turns the
+                    // line's top half to the left, so the same top-then-bottom clip draw runs left → right.
+                    gsap.set(lines, {
+                        xPercent: -50,
+                        yPercent: -50,
+                        x: 0,
+                        rotation: -90,
+                        scaleY: () => W() / H(),
+                        y: (i) => (i - (VLINES - 1) / 2) * MGAP * H(),
+                    });
+                }
 
                 const tl = gsap.timeline({
                     defaults: { ease: "power2.out" },
-                    // Hand off on the TIMELINE's progress, not the ScrollTrigger's: scrub makes
-                    // the animation trail the scroll, so scroll progress hits 1 while the lines
-                    // are still rotating — swapping then snaps them onto the borders.
-                    onUpdate: () => setDone(tl.progress() >= 1),
                     scrollTrigger: {
                         trigger: runway1,
                         start: "top top",
@@ -101,19 +108,18 @@ export default function LongContentSection() {
                     tl.to(top, { clipPath: OPEN, duration: 0.5, ease: "none" }, i * 0.6)
                         .to(bot, { clipPath: OPEN, duration: 0.5, ease: "none" }, i * 0.6 + 0.5);
                 });
-                // Same reveal as AboutSection: rise out of faint grey, one by one, and stay.
+                // Fade out of faint grey, one by one, and stay. Opacity only — no rise, so text never drifts across a line.
                 tl.fromTo(
                     steps,
-                    { opacity: 0.15, y: 32, filter: "grayscale(1)" },
-                    { opacity: 1, y: 0, filter: "grayscale(0)", duration: 1, stagger: 1, ease: "none" },
+                    { opacity: 0.15, filter: "grayscale(1)" },
+                    { opacity: 1, filter: "grayscale(0)", duration: 1, stagger: 1, ease: "none" },
                     "+=0.2"
                 )
                     .to({}, { duration: 0.8 })
                     .to(steps, { opacity: 0, duration: 0.8 })
                     .to(lines, {
-                        rotation: 90,
-                        scaleY: () => W() / H(),
-                        x: 0,
+                        // Phones only widen the gaps; wide screens also rotate flat.
+                        ...(isWide && { rotation: 90, scaleY: () => W() / H(), x: 0 }),
                         y: (i) => (i - 1) * 0.5 * H(), // lands exactly on the list's row borders
                         duration: 2.5,
                         ease: "power2.inOut",
@@ -121,8 +127,9 @@ export default function LongContentSection() {
                     }, "+=0.1")
                     .to({}, { duration: 0.5 });
 
-                /* Act 2 needs no JS: hand-off leaves two empty rows on screen and the
-                   projects just scroll up from below like a normal page. */
+                /* Act 2 needs no JS: no show/hide swap. The stage releases at its runway's end
+                   and scrolls away like normal content, carrying its lines; the list is just
+                   the next thing on the page. */
 
                 /* ---- Act 3: horizontal lines split, motto appears in the gap ---- */
                 gsap.timeline({
@@ -212,15 +219,15 @@ export default function LongContentSection() {
                         </div>
                     ))}
 
-                    {/* Phones: stacked and padded over the lines. md+: one step per gap, stepping
-                        down diagonally like AboutSection's grid. */}
-                    <div className="absolute inset-0 flex flex-col justify-center gap-6 px-6 motion-reduce:static motion-reduce:py-20 md:block md:p-0">
+                    {/* One step per gap. Phones: lines are flat, so steps sit centred in the
+                        horizontal gaps. md+: columns stepping down diagonally like AboutSection's grid. */}
+                    <div className="absolute inset-0 motion-reduce:static motion-reduce:py-20">
                         {STEPS.map((step, i) => (
                             <p
                                 key={i}
                                 data-step
                                 style={{ "--i": i } as CSSProperties}
-                                className="bg-diamond-50 py-2 text-lead text-diamond-900 opacity-15 motion-reduce:opacity-100 md:absolute md:left-[calc(50%+(var(--i)-1.5)*25%+24px)] md:top-[calc(25%+var(--i)*25%)] md:w-[calc(25%-48px)] md:-translate-y-1/2 md:bg-transparent md:py-0 motion-reduce:md:static motion-reduce:md:mx-auto motion-reduce:md:w-auto motion-reduce:md:max-w-3xl motion-reduce:md:translate-y-0 motion-reduce:md:py-3"
+                                className="absolute inset-x-0 top-[calc(50%+(var(--i)-1)*30%)] -translate-y-1/2 px-6 text-lead text-diamond-900 opacity-15 motion-reduce:static motion-reduce:translate-y-0 motion-reduce:py-3 motion-reduce:opacity-100 md:right-auto md:left-[calc(50%+(var(--i)-1.5)*25%+24px)] md:top-[calc(25%+var(--i)*25%)] md:w-[calc(25%-48px)] md:px-0 motion-reduce:md:static motion-reduce:md:mx-auto motion-reduce:md:w-auto motion-reduce:md:max-w-3xl motion-reduce:md:px-6"
                             >
                                 {step}
                             </p>
@@ -236,19 +243,10 @@ export default function LongContentSection() {
                 </div>
             </div>
 
-            {/* Act 2 — overlaps the last frame of act 1: the rotated lines become the borders
-                of two empty rows, and the projects wait below them to be scrolled into. */}
-            <ul
-                data-list
-                className="invisible relative -mt-(--stage,100svh) motion-reduce:visible motion-reduce:mt-0"
-            >
-                {[0, 1].map((k) => (
-                    <li
-                        key={`empty-${k}`}
-                        aria-hidden
-                        className="relative h-[calc(var(--stage,100svh)/2)] before:absolute before:inset-x-0 before:-top-px before:h-0.5 before:bg-diamond-900 motion-reduce:hidden"
-                    />
-                ))}
+            {/* Act 2 — starts right under act 1's stage. Act 1's lines end at the stage's top,
+                middle and bottom, so the stage scrolls away looking like two empty rows and
+                its bottom line sits on the first project's top border. Always visible. */}
+            <ul data-list className="relative">
                 {PROJECTS.map((p, i) => (
                     <li
                         key={p.id}
@@ -289,6 +287,22 @@ export default function LongContentSection() {
                         </a>
                     </li>
                 ))}
+                {/* Closing row: same rhythm as the projects, filled, sends to the full list.
+                    Colours mirror MoreProjectsCard. */}
+                <li className="relative h-[calc(var(--stage,100svh)/2)] before:absolute before:inset-x-0 before:-top-px before:h-0.5 before:bg-diamond-900 after:absolute after:inset-x-0 after:-bottom-px after:h-0.5 after:bg-diamond-900">
+                    <Link
+                        href="/project"
+                        className="group flex h-full items-center justify-between gap-6 bg-diamond-700 px-6 text-diamond-50 transition-colors duration-300 hover:bg-diamond-600 focus-visible:bg-diamond-600 sm:px-[8vw]"
+                    >
+                        <span aria-hidden className="tagline text-transparent [-webkit-text-stroke:1px_var(--color-diamond-300)]">
+                            {pad(PROJECTS.length)}
+                        </span>
+                        <div className="flex items-center gap-4">
+                            <h3 className="tagline">All projects</h3>
+                            <Arrow className="size-8 flex-none transition-transform duration-300 motion-safe:group-hover:translate-x-2 sm:size-12" />
+                        </div>
+                    </Link>
+                </li>
             </ul>
 
             <div
@@ -317,7 +331,7 @@ export default function LongContentSection() {
                                     className="absolute inset-x-0 -translate-y-1/2 overflow-hidden px-6 text-center motion-reduce:static motion-reduce:translate-y-0"
                                     style={{ top }}
                                 >
-                                    <span data-word className="tagline block text-diamond-900 opacity-0 motion-reduce:opacity-100">
+                                    <span data-word className="tagline block text-diamond-900 max-md:text-lead opacity-0 motion-reduce:opacity-100">
                                         {text}
                                     </span>
                                 </p>
