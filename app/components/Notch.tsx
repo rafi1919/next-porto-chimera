@@ -2,7 +2,7 @@ import type { CSSProperties, ReactNode } from "react";
 
 // Must match the page background so the notch reads as "empty page".
 // The var comes from your Tailwind v4 theme; the hex is only a fallback.
-export const PAGE = "var(--color-diamond-50, #f0f8f7)";
+export const PAGE = "var(--color-paper, #f7f7f5)";
 
 interface NotchProps {
     /** Which top corner of the parent the notch cuts out. Parent must be `relative`. */

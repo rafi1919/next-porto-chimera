@@ -8,7 +8,7 @@ import { useLenis } from "lenis/react";
 gsap.registerPlugin(ScrollTrigger);
 
 const Hl = ({ children }: { children: ReactNode }) => (
-    <span className="text-diamond-600">{children}</span>
+    <span className="text-royal-blue">{children}</span>
 );
 
 /** One step. Same type size for all of them; starts faint + grey until revealed. */
@@ -17,7 +17,7 @@ const Step = ({ n, className = "", children }: { n: number; className?: string; 
         data-reveal
         className={`flex flex-col gap-3 self-center opacity-15 grayscale motion-reduce:opacity-100 motion-reduce:grayscale-0 sm:gap-5 sm:pr-6 ${className}`}
     >
-        <p className="border-l-2 border-diamond-600/40 pl-3 text-lead text-diamond-900 sm:pl-4 lg:border-l-0 lg:pl-6">
+        <p className="border-l-2 border-royal-blue/40 pl-3 text-lead text-ink sm:pl-4 lg:border-l-0 lg:pl-6">
             {children}
         </p>
     </div>
@@ -96,8 +96,8 @@ export default function AboutSection() {
                 <div className="sticky top-0 mx-auto flex h-[var(--stage,100svh)] w-full max-w-7xl flex-col justify-center gap-6 px-4 motion-reduce:static motion-reduce:h-auto sm:gap-10 sm:px-6 lg:grid lg:grid-cols-3 lg:grid-rows-3 lg:gap-0 lg:px-10 lg:py-[12vh]">
                     <div aria-hidden className="pointer-events-none absolute inset-y-0 left-0 right-0 hidden lg:block lg:px-10">
                         <div className="relative h-full">
-                            <span data-line className="absolute left-1/3 top-0 h-0 w-px bg-diamond-600/40 motion-reduce:h-full" />
-                            <span data-line className="absolute left-2/3 top-0 h-0 w-px bg-diamond-600/40 motion-reduce:h-full" />
+                            <span data-line className="absolute left-1/3 top-0 h-0 w-px bg-royal-blue/40 motion-reduce:h-full" />
+                            <span data-line className="absolute left-2/3 top-0 h-0 w-px bg-royal-blue/40 motion-reduce:h-full" />
                         </div>
                     </div>
 

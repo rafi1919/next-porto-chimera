@@ -11,7 +11,7 @@ import projectData from "@/public/data/project_data.json";
 
 gsap.registerPlugin(ScrollTrigger);
 
-const Hl = ({ children }: { children: ReactNode }) => <span className="text-diamond-600">{children}</span>;
+const Hl = ({ children }: { children: ReactNode }) => <span className="text-royal-blue">{children}</span>;
 
 /** Act 1 copy — same three beats as AboutSection. */
 const STEPS: ReactNode[] = [
@@ -214,8 +214,8 @@ export default function LongContentSection() {
                 >
                     {Array.from({ length: VLINES }, (_, i) => (
                         <div key={i} data-vline aria-hidden className="absolute left-1/2 top-1/2 h-full w-0.5 motion-reduce:hidden">
-                            <i className="block h-1/2 bg-diamond-900 [clip-path:inset(0_0_100%_0)]" />
-                            <i className="block h-1/2 bg-diamond-900 [clip-path:inset(0_0_100%_0)]" />
+                            <i className="block h-1/2 bg-ink [clip-path:inset(0_0_100%_0)]" />
+                            <i className="block h-1/2 bg-ink [clip-path:inset(0_0_100%_0)]" />
                         </div>
                     ))}
 
@@ -227,7 +227,7 @@ export default function LongContentSection() {
                                 key={i}
                                 data-step
                                 style={{ "--i": i } as CSSProperties}
-                                className="absolute inset-x-0 top-[calc(50%+(var(--i)-1)*30%)] -translate-y-1/2 px-6 text-lead text-diamond-900 opacity-15 motion-reduce:static motion-reduce:translate-y-0 motion-reduce:py-3 motion-reduce:opacity-100 md:right-auto md:left-[calc(50%+(var(--i)-1.5)*25%+24px)] md:top-[calc(25%+var(--i)*25%)] md:w-[calc(25%-48px)] md:px-0 motion-reduce:md:static motion-reduce:md:mx-auto motion-reduce:md:w-auto motion-reduce:md:max-w-3xl motion-reduce:md:px-6"
+                                className="absolute inset-x-0 top-[calc(50%+(var(--i)-1)*30%)] -translate-y-1/2 px-6 text-lead text-ink opacity-15 motion-reduce:static motion-reduce:translate-y-0 motion-reduce:py-3 motion-reduce:opacity-100 md:right-auto md:left-[calc(50%+(var(--i)-1.5)*25%+24px)] md:top-[calc(25%+var(--i)*25%)] md:w-[calc(25%-48px)] md:px-0 motion-reduce:md:static motion-reduce:md:mx-auto motion-reduce:md:w-auto motion-reduce:md:max-w-3xl motion-reduce:md:px-6"
                             >
                                 {step}
                             </p>
@@ -236,7 +236,7 @@ export default function LongContentSection() {
 
                     <span
                         data-hint
-                        className="absolute bottom-[6%] left-1/2 -translate-x-1/2 font-mono text-label uppercase text-diamond-900/80 motion-reduce:hidden"
+                        className="absolute bottom-[6%] left-1/2 -translate-x-1/2 font-mono text-label uppercase text-ink/80 motion-reduce:hidden"
                     >
                         Scroll
                     </span>
@@ -250,7 +250,7 @@ export default function LongContentSection() {
                 {PROJECTS.map((p, i) => (
                     <li
                         key={p.id}
-                        className="relative h-[calc(var(--stage,100svh)/2)] before:absolute before:inset-x-0 before:-top-px before:h-0.5 before:bg-diamond-900 last:after:absolute last:after:inset-x-0 last:after:-bottom-px last:after:h-0.5 last:after:bg-diamond-900"
+                        className="relative h-[calc(var(--stage,100svh)/2)] before:absolute before:inset-x-0 before:-top-px before:h-0.5 before:bg-ink last:after:absolute last:after:inset-x-0 last:after:-bottom-px last:after:h-0.5 last:after:bg-ink"
                     >
                         <a
                             data-row
@@ -265,11 +265,11 @@ export default function LongContentSection() {
                             <div className="flex flex-col gap-3">
                                 <span
                                     aria-hidden
-                                    className="tagline text-transparent [-webkit-text-stroke:1px_var(--color-diamond-300)]"
+                                    className="tagline text-transparent [-webkit-text-stroke:1px_var(--color-silver)]"
                                 >
                                     {pad(i)}
                                 </span>
-                                <p className={`hidden max-w-[36ch] text-diamond-900/80 sm:block ${i % 2 ? "ml-auto" : ""}`}>
+                                <p className={`hidden max-w-[36ch] text-ink/80 sm:block ${i % 2 ? "ml-auto" : ""}`}>
                                     {p.description}
                                 </p>
                             </div>
@@ -277,10 +277,10 @@ export default function LongContentSection() {
                                 {/* Touch has no hover, so it gets the image inline. */}
                                 <div
                                     aria-hidden
-                                    className="hidden aspect-4/3 w-24 flex-none rounded bg-diamond-100 bg-cover bg-center [@media(hover:none)]:block"
+                                    className="hidden aspect-4/3 w-24 flex-none rounded bg-light-grey bg-cover bg-center [@media(hover:none)]:block"
                                     style={{ backgroundImage: `url(${p.image})` }}
                                 />
-                                <h3 className="tagline text-diamond-900 transition-colors duration-300 group-hover:text-diamond-600">
+                                <h3 className="tagline text-ink transition-colors duration-300 group-hover:text-royal-blue">
                                     {p.name}
                                 </h3>
                             </div>
@@ -289,12 +289,12 @@ export default function LongContentSection() {
                 ))}
                 {/* Closing row: same rhythm as the projects, filled, sends to the full list.
                     Colours mirror MoreProjectsCard. */}
-                <li className="relative h-[calc(var(--stage,100svh)/2)] before:absolute before:inset-x-0 before:-top-px before:h-0.5 before:bg-diamond-900 after:absolute after:inset-x-0 after:-bottom-px after:h-0.5 after:bg-diamond-900">
+                <li className="relative h-[calc(var(--stage,100svh)/2)] before:absolute before:inset-x-0 before:-top-px before:h-0.5 before:bg-ink after:absolute after:inset-x-0 after:-bottom-px after:h-0.5 after:bg-ink">
                     <Link
                         href="/project"
-                        className="group flex h-full items-center justify-between gap-6 bg-diamond-700 px-6 text-diamond-50 transition-colors duration-300 hover:bg-diamond-600 focus-visible:bg-diamond-600 sm:px-[8vw]"
+                        className="group flex h-full items-center justify-between gap-6 bg-royal-blue-deep px-6 text-paper transition-colors duration-300 hover:bg-royal-blue focus-visible:bg-royal-blue sm:px-[8vw]"
                     >
-                        <span aria-hidden className="tagline text-transparent [-webkit-text-stroke:1px_var(--color-diamond-300)]">
+                        <span aria-hidden className="tagline text-transparent [-webkit-text-stroke:1px_var(--color-silver)]">
                             {pad(PROJECTS.length)}
                         </span>
                         <div className="flex items-center gap-4">
@@ -308,7 +308,7 @@ export default function LongContentSection() {
             <div
                 data-preview
                 aria-hidden
-                className="pointer-events-none invisible fixed left-0 top-0 z-40 aspect-4/3 w-[min(28vw,26rem)] rounded bg-diamond-100 bg-cover bg-center shadow-xl"
+                className="pointer-events-none invisible fixed left-0 top-0 z-40 aspect-4/3 w-[min(28vw,26rem)] rounded bg-light-grey bg-cover bg-center shadow-xl"
             />
 
             {/* Act 3 */}
@@ -324,14 +324,14 @@ export default function LongContentSection() {
                         return (
                             <div key={text} className="contents">
                                 <div data-hline aria-hidden className="absolute inset-x-0 flex h-0.5 -translate-y-1/2 motion-reduce:hidden" style={{ top }}>
-                                    <b data-half="l" className="h-0.5 flex-1 bg-diamond-900" />
-                                    <b data-half="r" className="h-0.5 flex-1 bg-diamond-900" />
+                                    <b data-half="l" className="h-0.5 flex-1 bg-ink" />
+                                    <b data-half="r" className="h-0.5 flex-1 bg-ink" />
                                 </div>
                                 <p
                                     className="absolute inset-x-0 -translate-y-1/2 overflow-hidden px-6 text-center motion-reduce:static motion-reduce:translate-y-0"
                                     style={{ top }}
                                 >
-                                    <span data-word className="tagline block text-diamond-900 max-md:text-lead opacity-0 motion-reduce:opacity-100">
+                                    <span data-word className="tagline block text-ink max-md:text-lead opacity-0 motion-reduce:opacity-100">
                                         {text}
                                     </span>
                                 </p>

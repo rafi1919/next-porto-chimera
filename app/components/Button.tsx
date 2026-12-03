@@ -13,7 +13,7 @@ interface ButtonProps {
 }
 
 const base =
-    "group inline-flex w-fit items-center cursor-pointer gap-3 bg-diamond-900 py-3 pl-6 pr-4 font-mono text-sm font-bold uppercase tracking-[0.2em] text-diamond-50 transition-colors [clip-path:polygon(0_0,calc(100%-14px)_0,100%_14px,100%_100%,0_100%)]";
+    "group inline-flex w-fit items-center cursor-pointer gap-3 bg-ink py-3 pl-6 pr-4 font-mono text-sm font-bold uppercase tracking-[0.2em] text-paper transition-colors [clip-path:polygon(0_0,calc(100%-14px)_0,100%_14px,100%_100%,0_100%)]";
 
 export function Button({
     text,
@@ -32,7 +32,7 @@ export function Button({
             ? isLoading
                 ? "cursor-wait opacity-80"
                 : "cursor-not-allowed opacity-50"
-            : "hover:bg-diamond-700 focus-visible:bg-diamond-700",
+            : "hover:bg-royal-blue-deep focus-visible:bg-royal-blue-deep",
         className,
     ].join(" ");
 

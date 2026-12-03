@@ -1,9 +1,9 @@
 import type { ReactNode } from "react";
 
-const CARD = "relative rounded-[2rem] bg-diamond-700";
+const CARD = "relative rounded-[2rem] bg-royal-blue-deep";
 
 const Tag = ({ n }: { n: number }) => (
-    <span className="absolute bottom-4 left-6 font-mono text-label uppercase text-diamond-100/80">
+    <span className="absolute bottom-4 left-6 font-mono text-label uppercase text-light-grey/80">
         Game {String(n).padStart(2, "0")}
     </span>
 );

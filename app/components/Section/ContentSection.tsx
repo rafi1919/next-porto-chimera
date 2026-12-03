@@ -68,7 +68,7 @@ export default function ContentSection() {
                         aria-current={activeIndex === index}
                         onClick={() => jumpTo(index)}
                         className={`w-2 cursor-pointer rounded-full transition-[height,background-color] duration-300 ease-out ${
-                            activeIndex === index ? "h-10 bg-blue-500" : "h-5 bg-gray-500 hover:bg-gray-400"
+                            activeIndex === index ? "h-10 bg-royal-blue" : "h-5 bg-silver hover:bg-mid-grey"
                         }`}
                     />
                 ))}

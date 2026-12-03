@@ -51,7 +51,7 @@ export default function LatestProjectCard  ({ project, index = 0, total = 1, zoo
         <div>
             <div
                 style={ticketStyle}
-                className="relative flex h-64 overflow-hidden bg-diamond-900 [--stub:4.5rem] sm:h-88 sm:[--stub:7rem] md:h-100 [clip-path:polygon(24px_0,100%_0,100%_calc(100%-24px),calc(100%-24px)_100%,0_100%,0_24px)]"
+                className="relative flex h-64 overflow-hidden bg-ink [--stub:4.5rem] sm:h-88 sm:[--stub:7rem] md:h-100 [clip-path:polygon(24px_0,100%_0,100%_calc(100%-24px),calc(100%-24px)_100%,0_100%,0_24px)]"
             >
                 {/* Image side */}
                 <div className="relative min-w-0 flex-1 overflow-hidden">
@@ -68,34 +68,34 @@ export default function LatestProjectCard  ({ project, index = 0, total = 1, zoo
                     </AnimatePresence>
 
                     {/* Readability gradient + scanlines */}
-                    <div aria-hidden className="absolute inset-0 bg-linear-to-t from-diamond-900/90 via-transparent to-diamond-900/30" />
+                    <div aria-hidden className="absolute inset-0 bg-linear-to-t from-ink/90 via-transparent to-ink/30" />
                     <div aria-hidden className="absolute inset-0 bg-[repeating-linear-gradient(0deg,transparent_0_3px,rgb(0_0_0/0.12)_3px_4px)]" />
 
                     {/* HUD corner brackets */}
-                    <span aria-hidden className="absolute left-7 top-7 size-4 border-l-2 border-t-2 border-diamond-100/70" />
-                    <span aria-hidden className="absolute right-4 top-4 size-4 border-r-2 border-t-2 border-diamond-100/70" />
-                    <span aria-hidden className="absolute bottom-4 left-4 size-4 border-b-2 border-l-2 border-diamond-100/70" />
-                    <span aria-hidden className="absolute bottom-4 right-4 size-4 border-b-2 border-r-2 border-diamond-100/70" />
+                    <span aria-hidden className="absolute left-7 top-7 size-4 border-l-2 border-t-2 border-light-grey/70" />
+                    <span aria-hidden className="absolute right-4 top-4 size-4 border-r-2 border-t-2 border-light-grey/70" />
+                    <span aria-hidden className="absolute bottom-4 left-4 size-4 border-b-2 border-l-2 border-light-grey/70" />
+                    <span aria-hidden className="absolute bottom-4 right-4 size-4 border-b-2 border-r-2 border-light-grey/70" />
 
                     {/* Meta strip */}
-                    <div className="absolute inset-x-0 bottom-0 flex items-end justify-between p-4 font-mono text-label uppercase text-diamond-100 sm:p-8">
+                    <div className="absolute inset-x-0 bottom-0 flex items-end justify-between p-4 font-mono text-label uppercase text-light-grey sm:p-8">
                         <span>PRJ-{pad(project.id)}</span>
-                        <span className="max-w-[55%] text-right font-sans text-[0.625rem] font-medium normal-case tracking-[0.16em] text-diamond-100/90">
+                        <span className="max-w-[55%] text-right font-sans text-[0.625rem] font-medium normal-case tracking-[0.16em] text-light-grey/90">
                             {project.name}
                         </span>
                     </div>
 
-                    <div className="absolute right-4 top-4 font-mono text-label uppercase tracking-[0.2em] text-diamond-100/80 sm:right-8 sm:top-8">
+                    <div className="absolute right-4 top-4 font-mono text-label uppercase tracking-[0.2em] text-light-grey/80 sm:right-8 sm:top-8">
                         Preview
                     </div>
                 </div>
 
                 {/* Perforation line */}
-                <div aria-hidden className="my-6 w-0 self-stretch border-l-2 border-dashed border-diamond-100/30" />
+                <div aria-hidden className="my-6 w-0 self-stretch border-l-2 border-dashed border-light-grey/30" />
 
                 {/* Stub */}
-                <aside className="flex w-(--stub) shrink-0 flex-col items-center justify-between gap-2 px-2 py-4 text-diamond-100 sm:gap-3 sm:px-3 sm:py-6">
-                    <span className="font-mono text-label uppercase text-diamond-100/80">No.</span>
+                <aside className="flex w-(--stub) shrink-0 flex-col items-center justify-between gap-2 px-2 py-4 text-light-grey sm:gap-3 sm:px-3 sm:py-6">
+                    <span className="font-mono text-label uppercase text-light-grey/80">No.</span>
 
                     <AnimatePresence mode="wait" initial={false}>
                         <motion.p
@@ -112,13 +112,13 @@ export default function LatestProjectCard  ({ project, index = 0, total = 1, zoo
 
                     <span
                         aria-hidden
-                        className="block h-10 w-full bg-diamond-100/80 [mask:url(/icon/hud-wave.svg)_center/contain_no-repeat]"
+                        className="block h-10 w-full bg-light-grey/80 [mask:url(/icon/hud-wave.svg)_center/contain_no-repeat]"
                     />
 
                     {/* Decorative barcode */}
                     <span
                         aria-hidden
-                        className="block h-7 w-full bg-diamond-100/60 [mask:repeating-linear-gradient(90deg,#000_0_2px,#0000_2px_4px,#000_4px_5px,#0000_5px_8px)]"
+                        className="block h-7 w-full bg-light-grey/60 [mask:repeating-linear-gradient(90deg,#000_0_2px,#0000_2px_4px,#000_4px_5px,#0000_5px_8px)]"
                     />
 
                     {showNav && onPrev && onNext && (
@@ -149,8 +149,8 @@ export default function LatestProjectCard  ({ project, index = 0, total = 1, zoo
                             <span
                                 className={`block h-1 transition-all duration-300 ${
                                     i === index
-                                        ? "w-12 bg-diamond-700"
-                                        : "w-6 bg-diamond-900/20 group-hover:bg-diamond-900/40"
+                                        ? "w-12 bg-royal-blue-deep"
+                                        : "w-6 bg-ink/20 group-hover:bg-ink/40"
                                 }`}
                             />
                         </button>
@@ -166,7 +166,7 @@ const StubButton = ({ label, onClick, children }: { label: string; onClick: () =
     <button
         type="button"
         onClick={onClick}
-        className="flex size-9 cursor-pointer items-center justify-center border border-diamond-100/30 text-diamond-100 transition-colors hover:bg-diamond-700 hover:border-diamond-700 focus-visible:bg-diamond-700"
+        className="flex size-9 cursor-pointer items-center justify-center border border-light-grey/30 text-light-grey transition-colors hover:bg-royal-blue-deep hover:border-royal-blue-deep focus-visible:bg-royal-blue-deep"
     >
         <span className="sr-only">{label}</span>
         {children}

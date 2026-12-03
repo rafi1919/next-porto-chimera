@@ -1,21 +1,21 @@
 @import "tailwindcss";
 
 @theme {
-  --color-diamond-50:  #F0F8F8;
-  --color-diamond-100: #D0E7E6;
-  --color-diamond-200: #B5DCE0;
-  --color-diamond-300: #95CCDD;
-  --color-diamond-400: #6CA4DB;
-  --color-diamond-500: #4274D9;
-  --color-diamond-600: #395FC0;
-  --color-diamond-700: #324EA3;
-  --color-diamond-800: #293681;
-  --color-diamond-900: #202B69;
-  --color-diamond-950: #151C47;
+  /* Print palette: royal blue on paper, ink black, one warm accent.
+     silver and amber are fills/strokes only — both fail text contrast on paper. */
+  --color-paper:           #F7F7F5; /* page background, light text on dark */
+  --color-light-grey:      #E2E2E2; /* text + borders on dark surfaces */
+  --color-silver:          #BDBDBD; /* decorative strokes, gradients */
+  --color-mid-grey:        #6B6B6B; /* secondary text on paper */
+  --color-royal-blue:      #2453D6; /* primary: highlights, active, big fills */
+  --color-royal-blue-deep: #1A3FA8; /* blue surfaces, hover/pressed */
+  --color-ink:             #141414; /* text, lines, dark bars */
+  --color-ink-soft:        #2A2A2A; /* dark card surfaces */
+  --color-amber:           #F2A33A; /* accent fills on dark */
+  --color-peach:           #F6D3B8;
+  --color-pale-peach:      #F9CBA7;
 
-  --color-diamond-black: #0B0F22;
-
-  --color-background: var(--color-diamond-50);
+  --color-background: var(--color-paper);
   --font-sans: var(--font-archivo);
   --font-mono: var(--font-geist-mono);
 
@@ -43,8 +43,8 @@
 
 @layer base {
   body {
-    background: var(--color-diamond-50);
-    color: var(--color-diamond-900);
+    background: var(--color-paper);
+    color: var(--color-ink);
     font-family: var(--font-sans);
     font-size: 1rem;
     line-height: 1.5;

@@ -69,7 +69,7 @@ export function MindCard({
             px-[8px]
             transition-colors
             duration-300
-            ease-out ${isActive ? "bg-diamond-600" : "bg-diamond-800"}`
+            ease-out ${isActive ? "bg-royal-blue" : "bg-ink-soft"}`
           }
         >
           <span

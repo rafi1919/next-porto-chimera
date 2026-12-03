@@ -1,7 +1,7 @@
 // ponytail: static maps, not template strings — Tailwind only scans literal class names
 const VARIANTS = {
     diamond:
-        "from-diamond-100 via-diamond-300 to-diamond-200",
+        "from-light-grey via-silver to-silver",
 
     cyan:
         "from-cyan-100 via-cyan-300 to-sky-200",
@@ -42,7 +42,7 @@ const VARIANTS = {
     // The odd one out: every other variant is a pale gradient read with dark ink.
     // This one is the fallback for an unrecognised stack key, so it inverts.
     black:
-        "from-diamond-950 via-diamond-black to-diamond-950",
+        "from-ink via-ink to-ink",
 }  as const;
 
 export type BadgeVariant = keyof typeof VARIANTS;
@@ -63,7 +63,7 @@ export default function Badge({
 }: BadgeProps) {
     // Ink is never inherited: every variant is a fixed gradient, so leaving the colour
     // to the parent is how these ended up near-white on cyan-100 inside ProjectOverlay.
-    const ink = INVERTED.has(variant) ? "text-diamond-50" : "text-diamond-900";
+    const ink = INVERTED.has(variant) ? "text-paper" : "text-ink";
 
     return (
         <span

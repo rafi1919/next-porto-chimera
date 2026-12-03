@@ -4,7 +4,7 @@ export default function AboutMidSection() {
     return(
         <div className="grid w-full min-h-(--stage) grid-cols-2 gap-4  lg:p-10">
             <div className="col-start-1 col-span-1">
-                <div className="w-full h-full rounded-2xl bg-diamond-300">
+                <div className="w-full h-full rounded-2xl bg-silver">
 
                 </div>
 

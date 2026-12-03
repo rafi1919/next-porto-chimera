@@ -134,20 +134,20 @@ export default function HistoryPortoSection() {
     }, []);
 
     return (
-        <div id="history" className="w-full bg-diamond-black">
+        <div id="history" className="w-full bg-ink">
             <div className="relative">
                 <Notch
                     corner="tl"
                     className=" [--notch-radius:1.25rem] pb-3 pl-4 pr-6 pt-3 sm:[--notch-radius:2rem] sm:pb-4 sm:pl-6 sm:pr-8 sm:pt-4"
                 >
-                    <h2 className="uppercase text-diamond-black">My Process</h2>
+                    <h2 className="uppercase text-ink">My Process</h2>
                 </Notch>
             </div>
 
             {/* --img = image size, --pitch = distance between image centers */}
             <div
                 ref={runwayRef}
-                className="relative mt-12 text-diamond-50 [--img:45vw] md:[--img:43svh] [--pitch:calc(var(--img)_+_12svh)]"
+                className="relative mt-12 text-paper [--img:45vw] md:[--img:43svh] [--pitch:calc(var(--img)_+_12svh)]"
             >
                 {/* STICKY LAYER: title left, desc right, counter. The slides column below
                     pulls itself up over this with -mt, rather than this pushing down with
@@ -180,7 +180,7 @@ export default function HistoryPortoSection() {
                                 <p
                                     key={img}
                                     data-desc
-                                    className="absolute right-0 top-1/2 w-full -translate-y-1/2 text-sm text-diamond-100/80 md:max-w-lg md:text-base"
+                                    className="absolute right-0 top-1/2 w-full -translate-y-1/2 text-sm text-light-grey/80 md:max-w-lg md:text-base"
                                 >
                                     {desc}
                                 </p>
@@ -203,7 +203,7 @@ export default function HistoryPortoSection() {
                                 alt={`The ${date} portfolio`}
                                 fill
                                 sizes="(min-width: 768px) 25vw, 80vw"
-                                className="border border-diamond-50/15 object-cover"
+                                className="border border-paper/15 object-cover"
                             />
                         );
 
@@ -222,7 +222,7 @@ export default function HistoryPortoSection() {
                                             href={url}
                                             target="_blank"
                                             rel="noopener noreferrer"
-                                            className="absolute inset-0 block focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-diamond-400"
+                                            className="absolute inset-0 block focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-royal-blue"
                                         >
                                             {shot}
                                         </a>
@@ -230,7 +230,7 @@ export default function HistoryPortoSection() {
                                         shot
                                     )}
                                 </div>
-                                <p className="w-[80vw] text-sm text-diamond-100/80 md:hidden">
+                                <p className="w-[80vw] text-sm text-light-grey/80 md:hidden">
                                     {desc}
                                 </p>
                             </div>
@@ -240,7 +240,7 @@ export default function HistoryPortoSection() {
             </div>
 
             <div className="px-4 pb-16 md:px-6 lg:px-10">
-                <Seperator mode="horizontal" backgroundColor="bg-diamond-50/20" />
+                <Seperator mode="horizontal" backgroundColor="bg-paper/20" />
             </div>
         </div>
     );

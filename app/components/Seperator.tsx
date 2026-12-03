@@ -14,7 +14,7 @@ const SIZE = {
 
 export default function Seperator({
     mode = "horizontal",
-    backgroundColor = "bg-diamond-900",
+    backgroundColor = "bg-ink",
     weight = "thin",
     className = "",
 }: SeperatorProps) {

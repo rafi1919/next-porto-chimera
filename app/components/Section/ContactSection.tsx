@@ -40,7 +40,7 @@ export default function ContactSection() {
 
     return(
         <div id="contact-section" className="grid w-full min-h-(--stage) grid-cols-1 gap-4 p-4 md:grid-cols-3 md:grid-rows-5">
-            <div className="relative min-h-56 overflow-hidden rounded-2xl bg-diamond-800 md:col-start-1 md:col-span-3 md:row-start-1 md:row-span-3 md:min-h-0">
+            <div className="relative min-h-56 overflow-hidden rounded-2xl bg-ink-soft md:col-start-1 md:col-span-3 md:row-start-1 md:row-span-3 md:min-h-0">
                 {/* Right half, cover — overflow bleeds off the edges and the
                     panel's overflow-hidden crops it. The desktop offset is wider than a
                     phone panel, so the globe would sit entirely off-screen. */}
@@ -63,7 +63,7 @@ export default function ContactSection() {
                             corner="tl"
                             className="rounded-tl-2xl [--notch-radius:1.25rem] pb-3 pl-4 pr-6 pt-3 sm:[--notch-radius:2rem] sm:pb-4 sm:pl-6 sm:pr-8 sm:pt-4"
                         >
-                            <h2 className="uppercase text-diamond-black">
+                            <h2 className="uppercase text-ink">
                                 Contact
                             </h2>
                         </Notch>
@@ -72,7 +72,7 @@ export default function ContactSection() {
             {ContactData.map((contact, index) => (
                 <div
                     key={contact.type}
-                    className={`relative overflow-hidden rounded-2xl bg-diamond-800 md:col-span-1 md:row-start-4 md:row-span-2 ${CARD_COLUMN[index]}`}
+                    className={`relative overflow-hidden rounded-2xl bg-ink-soft md:col-span-1 md:row-start-4 md:row-span-2 ${CARD_COLUMN[index]}`}
                 >
                     <ContactCard data={contact} />
                 </div>
@@ -103,37 +103,37 @@ const ContactCard = ({ data }: { data: ContactProps }) => {
             href={data.url}
             target={isExternal ? "_blank" : undefined}
             rel={isExternal ? "noopener noreferrer" : undefined}
-            className="group relative block h-full min-h-48 w-full overflow-hidden  bg-diamond-800 perspective-[800px] transition-colors duration-300 hover:bg-diamond-700 focus-visible:bg-diamond-700 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-diamond-400"
+            className="group relative block h-full min-h-48 w-full overflow-hidden  bg-ink-soft perspective-[800px] transition-colors duration-300 hover:bg-royal-blue-deep focus-visible:bg-royal-blue-deep focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-amber"
         >
             <div aria-hidden className="absolute -right-[15%] top-1/2 aspect-square h-[125%] -translate-y-1/2">
                 <div className="size-full -rotate-y-25 transition-transform duration-500 ease-out motion-reduce:transition-none motion-safe:group-hover:-rotate-y-6 motion-safe:group-hover:scale-105">
                     <div
                         style={mask}
-                        className="size-full bg-diamond-600 transition-colors duration-300 group-hover:bg-diamond-400"
+                        className="size-full bg-royal-blue transition-colors duration-300 group-hover:bg-amber"
                     />
                 </div>
             </div>
 
             <div
                 aria-hidden
-                className="absolute inset-x-0 bottom-0 h-3/5 bg-linear-to-t from-diamond-800 via-diamond-800/70 to-transparent transition-opacity duration-300 group-hover:opacity-0"
+                className="absolute inset-x-0 bottom-0 h-3/5 bg-linear-to-t from-ink-soft via-ink-soft/70 to-transparent transition-opacity duration-300 group-hover:opacity-0"
             />
 
-            <span aria-hidden className="absolute left-5 top-5 size-3 border-l-2 border-t-2 border-diamond-100/0 transition-colors duration-300 group-hover:border-diamond-100/70" />
-            <span aria-hidden className="absolute bottom-5 right-5 size-3 border-b-2 border-r-2 border-diamond-100/0 transition-colors duration-300 group-hover:border-diamond-100/70" />
+            <span aria-hidden className="absolute left-5 top-5 size-3 border-l-2 border-t-2 border-light-grey/0 transition-colors duration-300 group-hover:border-light-grey/70" />
+            <span aria-hidden className="absolute bottom-5 right-5 size-3 border-b-2 border-r-2 border-light-grey/0 transition-colors duration-300 group-hover:border-light-grey/70" />
 
             {/* Top row: label + link arrow */}
             <div className="relative z-10 flex items-start justify-between p-4 sm:p-6">
-                <p className="min-w-0 break-all font-mono text-label uppercase text-diamond-100/80">
+                <p className="min-w-0 break-all font-mono text-label uppercase text-light-grey/80">
                     {data.url ?? (isExternal ? "Link" : "Contact")}
                 </p>
-                <span className="flex size-9 shrink-0 items-center justify-center rounded-full border border-diamond-100/30 text-diamond-50 transition-colors duration-300 group-hover:border-diamond-50 group-hover:bg-diamond-50 group-hover:text-diamond-900 sm:size-11">
+                <span className="flex size-9 shrink-0 items-center justify-center rounded-full border border-light-grey/30 text-paper transition-colors duration-300 group-hover:border-paper group-hover:bg-paper group-hover:text-ink sm:size-11">
                     <Arrow className="size-4 -rotate-45 transition-transform duration-300 motion-safe:group-hover:translate-x-0.5 motion-safe:group-hover:-translate-y-0.5" />
                 </span>
             </div>
 
             {/* Value: pinned bottom-left */}
-            <p className="absolute inset-x-0 bottom-0 z-10 max-w-[80%] break-words p-4 text-lead text-diamond-50 sm:p-6">
+            <p className="absolute inset-x-0 bottom-0 z-10 max-w-[80%] break-words p-4 text-lead text-paper sm:p-6">
                 <span className="bg-[linear-gradient(currentColor,currentColor)] bg-[length:0%_2px] bg-bottom bg-no-repeat pb-1 transition-[background-size] duration-300 group-hover:bg-[length:100%_2px]">
                     {data.value}
                 </span>

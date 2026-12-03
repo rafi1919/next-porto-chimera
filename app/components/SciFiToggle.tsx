@@ -168,8 +168,8 @@ export function SciFiToggle({
               duration-200
               ${
                 on
-                  ? "text-diamond-400 drop-shadow-[0_0_3px_rgba(57,95,192,.45)]"
-                  : "text-diamond-800"
+                  ? "text-amber drop-shadow-[0_0_3px_rgba(242,163,58,.45)]"
+                  : "text-ink-soft"
               }
             `}
           >
@@ -183,7 +183,7 @@ export function SciFiToggle({
               rounded-full
               transition-colors
               duration-200
-              ${on ? "bg-diamond-400" : "bg-diamond-900"}
+              ${on ? "bg-amber" : "bg-ink"}
             `}
           />
         </div>

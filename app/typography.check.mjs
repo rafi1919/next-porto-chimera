@@ -61,15 +61,15 @@ for (const [path, src] of FILES) {
 }
 
 /* ── 4. Contrast against the real hexes ───────────────────────────────────────
-   "Is diamond-100/80 over diamond-900 still 4.5:1 after I nudged a hex" is not a
+   "Is light-grey/80 over ink still 4.5:1 after I nudged a hex" is not a
    question anyone answers by looking. Parsed from globals.css so editing the
    palette fails here rather than silently shipping. */
 const PALETTE = Object.fromEntries(
-    [...CSS.matchAll(/--color-(diamond-[\w-]+):\s*(#[0-9A-Fa-f]{6})/g)].map(([, k, v]) => [k, v])
+    [...CSS.matchAll(/--color-([\w-]+):\s*(#[0-9A-Fa-f]{6})/g)].map(([, k, v]) => [k, v])
 );
 // Badge's worst-case backdrop comes from stock Tailwind, not @theme, so it's literal.
 PALETTE["cyan-300"] = "#67e8f9";
-assert.ok(PALETTE["diamond-900"], "palette did not parse out of globals.css");
+assert.ok(PALETTE["ink"], "palette did not parse out of globals.css");
 
 const rgb = (hex) => [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16));
 const lum = ([r, g, b]) => {
@@ -84,16 +84,18 @@ const ratio = (a, b) => {
 
 // [foreground, alpha, background, minimum] — one row per real call site.
 const PAIRS = [
-    ["diamond-100", 0.8, "diamond-900", 4.5], // TicketCard meta + stub
-    ["diamond-100", 0.8, "diamond-800", 4.5], // ContactSection url label
-    ["diamond-100", 0.7, "diamond-900", 3.0], // ProjectOverlay fraction (large text)
-    ["diamond-900", 0.8, "diamond-50", 4.5],  // ProjectOverlay scroll hint
-    ["diamond-900", 0.7, "diamond-50", 3.0],  // ServiceSection fraction (large text)
-    ["diamond-50", 0.8, "diamond-700", 4.5],  // NavTag fraction
-    ["diamond-600", 1.0, "diamond-50", 4.5],  // AboutSection highlight
-    ["diamond-900", 1.0, "diamond-50", 4.5],  // body ink
-    ["diamond-900", 1.0, "cyan-300", 4.5],    // Badge chip on its palest variant
-    ["diamond-50", 1.0, "diamond-black", 4.5], // Badge "black" fallback, inverted ink
+    ["light-grey", 0.8, "ink", 4.5], // TicketCard meta + stub
+    ["light-grey", 0.8, "ink-soft", 4.5], // ContactSection url label
+    ["light-grey", 0.7, "ink", 3.0], // ProjectOverlay fraction (large text)
+    ["ink", 0.8, "paper", 4.5],  // ProjectOverlay scroll hint
+    ["ink", 0.7, "paper", 3.0],  // ServiceSection fraction (large text)
+    ["paper", 0.8, "royal-blue-deep", 4.5],  // NavTag fraction
+    ["royal-blue", 1.0, "paper", 4.5],  // AboutSection highlight
+    ["ink", 1.0, "paper", 4.5],  // body ink
+    ["ink", 1.0, "cyan-300", 4.5],    // Badge chip on its palest variant
+    ["paper", 1.0, "ink", 4.5], // Badge "black" fallback, inverted ink
+    ["light-grey", 0.8, "royal-blue-deep", 4.5], // MoreProjectsCard "see them all" label
+    ["paper", 1.0, "ink", 4.5], // Footer text on the ink bar
 ];
 for (const [fg, alpha, bg, min] of PAIRS) {
     const r = ratio(over(PALETTE[fg], PALETTE[bg], alpha), rgb(PALETTE[bg]));

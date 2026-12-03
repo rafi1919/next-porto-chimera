@@ -16,7 +16,7 @@ export default function DateCounter() {
     }, []);
 
     return (
-        <div className="text-2xl font-bold  md:text-readout lg:text-readout text-diamond-900  border-r-2 border-diamond-900 px-2 py-1 md:py-2 lg:px-4 lg:py-2 pr-12">
+        <div className="text-2xl font-bold  md:text-readout lg:text-readout text-paper  border-r-2 border-paper px-2 py-1 md:py-2 lg:px-4 lg:py-2 pr-12">
             {date.getMonth()}.{date.getDate()}
         </div>
     );

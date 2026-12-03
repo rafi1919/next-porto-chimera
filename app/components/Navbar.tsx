@@ -3,7 +3,7 @@ import Profile from "./Profile";
 
 export default function Navbar() {
     return (
-        <nav className="bg-diamond-900 flex items-center justify-between text-white p-4 max-h-24">
+        <nav className="bg-ink flex items-center justify-between text-white p-4 max-h-24">
             <Profile />
 
             <div className="flex justify-end items-center space-x-4 w-40 border-white border-2 rounded-full p-2">

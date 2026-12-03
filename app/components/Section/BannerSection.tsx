@@ -18,17 +18,17 @@ export default function BannerSection() {
                     {/* ───────── TOP ───────── */}
 
             <div className="relative z-10 col-start-1 row-start-1 flex items-start md:pr-6 md:pt-4">
-                <h1 className="tagline text-diamond-black">
+                <h1 className="tagline text-ink">
                     Same sky
                     <br />
                     Different story
                 </h1>
             </div>
 
-            <div className="col-start-2 row-start-1 hidden rounded-t-[2.5rem] bg-diamond-400 md:block" />
+            <div className="col-start-2 row-start-1 hidden rounded-t-[2.5rem] bg-royal-blue md:block" />
             <div
                 aria-hidden
-                className="col-start-1 row-start-1 hidden size-10 self-end justify-self-end bg-[radial-gradient(circle_2.5rem_at_top_left,transparent_2.5rem,var(--color-diamond-400)_2.5rem)] md:block"
+                className="col-start-1 row-start-1 hidden size-10 self-end justify-self-end bg-[radial-gradient(circle_2.5rem_at_top_left,transparent_2.5rem,var(--color-royal-blue)_2.5rem)] md:block"
             />
 
             {/* ───────── CENTER ───────── */}
@@ -38,7 +38,7 @@ export default function BannerSection() {
                     relative overflow-hidden
                     col-start-1 row-start-2
                     min-h-[40vh]
-                    bg-diamond-400
+                    bg-royal-blue
                     rounded-2xl
                     md:col-span-2 md:rounded-none
                     md:rounded-tl-2xl
@@ -61,16 +61,16 @@ export default function BannerSection() {
 
             {/* ───────── BOTTOM ───────── */}
 
-            <div className="col-start-1 row-start-3 hidden rounded-b-[2.5rem] bg-diamond-400 md:block" />
+            <div className="col-start-1 row-start-3 hidden rounded-b-[2.5rem] bg-royal-blue md:block" />
 
             {/* Mirror of the top inverted corner, cut out of the bottom-right. */}
             <div
                 aria-hidden
-                className="col-start-2 row-start-3 hidden size-10 self-start justify-self-start bg-[radial-gradient(circle_2.5rem_at_bottom_right,transparent_2.5rem,var(--color-diamond-400)_2.5rem)] md:block"
+                className="col-start-2 row-start-3 hidden size-10 self-start justify-self-start bg-[radial-gradient(circle_2.5rem_at_bottom_right,transparent_2.5rem,var(--color-royal-blue)_2.5rem)] md:block"
             />
 
             <div className="@container relative z-10 col-start-1 row-start-3 md:col-start-2 md:pl-6 md:pb-4">
-                <p className="logo flex items-end gap-3 text-[clamp(2rem,8.5cqi,6rem)] text-diamond-black">
+                <p className="logo flex items-end gap-3 text-[clamp(2rem,8.5cqi,6rem)] text-ink">
                     RAINOUTSIDE
                     <Image
                         src="/icon/hud-flat-globe.svg"

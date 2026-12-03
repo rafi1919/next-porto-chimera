@@ -353,7 +353,7 @@ export default function Page() {
     }, [grid]);
 
     return (
-        <main className="fixed inset-0 overflow-hidden bg-diamond-black">
+        <main className="fixed inset-0 overflow-hidden bg-ink">
             {/* The grid is a decorative, repeating surface — every project appears more
                 than once in it. The real list for assistive tech is below. */}
             <div
@@ -387,7 +387,7 @@ export default function Page() {
 
             <Link
                 href="/"
-                className="group absolute left-6 top-6 z-10 flex items-center gap-2 font-mono text-label uppercase text-diamond-100/80 transition-colors hover:text-diamond-50"
+                className="group absolute left-6 top-6 z-10 flex items-center gap-2 font-mono text-label uppercase text-light-grey/80 transition-colors hover:text-paper"
             >
                 <Arrow className="size-4 rotate-180 transition-transform motion-safe:group-hover:-translate-x-1" />
                 Back
@@ -395,7 +395,7 @@ export default function Page() {
 
             <ProjectDetailCard project={shown === null ? null : PROJECTS[shown]} total={PROJECTS.length} />
 
-            <p className="pointer-events-none absolute right-6 top-6 z-10 font-mono text-label uppercase text-diamond-100/80 sm:bottom-6 sm:top-auto">
+            <p className="pointer-events-none absolute right-6 top-6 z-10 font-mono text-label uppercase text-light-grey/80 sm:bottom-6 sm:top-auto">
                 Drag anywhere
             </p>
 

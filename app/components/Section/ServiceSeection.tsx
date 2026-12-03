@@ -43,7 +43,7 @@ const TILES: Record<number, string> = {
 
 // Must match the page background so the cutout reads as "empty page".
 // The var comes from your Tailwind v4 theme; the hex is only a fallback.
-const PAGE = "var(--color-diamond-50, #f0f8f7)";
+const PAGE = "var(--color-paper, #f0f8f7)";
 const RADIUS = "2rem"; // one radius for stage, panel and cutout
 
 const pad = (n: number) => String(n).padStart(2, "0");
@@ -57,7 +57,7 @@ export default function ServiceSection() {
 
     return (
         <div className="mx-auto grid min-h-(--stage) w-full max-w-400 grid-cols-1 content-center gap-4 p-10 lg:grid-cols-8">
-            <aside className="flex items-center justify-between gap-4 rounded-[2rem] bg-diamond-900 p-4 lg:col-span-1 lg:w-fit lg:flex-col lg:items-center lg:justify-start lg:gap-6 lg:py-6">
+            <aside className="flex items-center justify-between gap-4 rounded-[2rem] bg-ink p-4 lg:col-span-1 lg:w-fit lg:flex-col lg:items-center lg:justify-start lg:gap-6 lg:py-6">
                 <div className="flex gap-4 lg:flex-col lg:gap-6">
                     {SERVICES.slice(0, 3).map((service) => (
                         <div key={service.number} title={service.title}>
@@ -66,7 +66,7 @@ export default function ServiceSection() {
                     ))}
                 </div>
 
-                <span aria-hidden className="h-10 w-px bg-diamond-100/20 lg:h-px lg:w-full" />
+                <span aria-hidden className="h-10 w-px bg-light-grey/20 lg:h-px lg:w-full" />
 
                 <div className="flex gap-4 lg:flex-col lg:gap-6">
                     {SERVICES.slice(3, 6).map((service) => (
@@ -78,7 +78,7 @@ export default function ServiceSection() {
 
                 <span
                     aria-hidden
-                    className="mt-auto hidden h-5 w-full bg-diamond-700 lg:block [mask:repeating-linear-gradient(115deg,#000_0_10px,#0000_10px_20px)]"
+                    className="mt-auto hidden h-5 w-full bg-royal-blue-deep lg:block [mask:repeating-linear-gradient(115deg,#000_0_10px,#0000_10px_20px)]"
                 />
             </aside>
 
@@ -116,12 +116,12 @@ export default function ServiceSection() {
                 {/* Banner-style cutout with live readout */}
                 <Cutout>
                     <div className="flex items-center gap-4 pb-4 pr-6">
-                        <p className="text-readout text-diamond-900">
+                        <p className="text-readout text-ink">
                             {pad(count)}
-                            <span className="text-[0.4em] text-diamond-900/70">/{pad(SERVICES.length)}</span>
+                            <span className="text-[0.4em] text-ink/70">/{pad(SERVICES.length)}</span>
                         </p>
                         <Seperator  mode="vertical"/>
-                        <p aria-live="polite" className="max-w-48 text-xs text-diamond-900/80">
+                        <p aria-live="polite" className="max-w-48 text-xs text-ink/80">
                             Services revealed. Toggle a number to clear the sky.
                         </p>
                     </div>

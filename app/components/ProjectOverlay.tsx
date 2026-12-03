@@ -32,7 +32,7 @@ export default function ProjectOverlay({ project, index, total, transition, redu
             ) : (
                 <div
                     aria-live="polite"
-                    className="pointer-events-auto relative w-full overflow-hidden rounded-2xl bg-diamond-900/95 p-3 text-diamond-50 backdrop-blur-md [clip-path:polygon(0_0,calc(100%-18px)_0,100%_18px,100%_100%,0_100%)] sm:max-w-sm sm:rounded-4xl sm:p-6 sm:[clip-path:polygon(0_0,calc(100%-36px)_0,100%_36px,100%_100%,0_100%)] md:max-w-md md:p-8"
+                    className="pointer-events-auto relative w-full overflow-hidden rounded-2xl bg-ink/95 p-3 text-paper backdrop-blur-md [clip-path:polygon(0_0,calc(100%-18px)_0,100%_18px,100%_100%,0_100%)] sm:max-w-sm sm:rounded-4xl sm:p-6 sm:[clip-path:polygon(0_0,calc(100%-36px)_0,100%_36px,100%_100%,0_100%)] md:max-w-md md:p-8"
                 >
                     <AnimatePresence mode="wait">
                         <motion.div
@@ -50,12 +50,12 @@ export default function ProjectOverlay({ project, index, total, transition, redu
                                 <div className="flex items-center gap-2.5 sm:gap-4">
                                     <p className="text-readout">
                                         {pad(project.id)}
-                                        <span className="text-[0.4em] text-diamond-100/70">/{pad(total)}</span>
+                                        <span className="text-[0.4em] text-light-grey/70">/{pad(total)}</span>
                                     </p>
-                                    <span aria-hidden className="h-7 w-px bg-diamond-100/40 sm:h-12" />
+                                    <span aria-hidden className="h-7 w-px bg-light-grey/40 sm:h-12" />
                                     {/* The section heading already says this; on a phone it's
                                         width the project name needs more. */}
-                                    <p className="hidden font-mono text-label uppercase text-diamond-100/80 sm:block">
+                                    <p className="hidden font-mono text-label uppercase text-light-grey/80 sm:block">
                                         Latest
                                         <br />
                                         Project
@@ -68,7 +68,7 @@ export default function ProjectOverlay({ project, index, total, transition, redu
 
                             {/* Clamped on mobile — the descriptions run three or four lines and
                                 that alone was taller than the card behind the panel. */}
-                            <p className="line-clamp-2 max-w-[60ch] border-l-2 border-diamond-400/40 pl-3 text-sm text-diamond-100/80 sm:line-clamp-none sm:pl-4">
+                            <p className="line-clamp-2 max-w-[60ch] border-l-2 border-amber/40 pl-3 text-sm text-light-grey/80 sm:line-clamp-none sm:pl-4">
                                 {project.description}
                             </p>
 
@@ -87,11 +87,11 @@ export default function ProjectOverlay({ project, index, total, transition, redu
                                     <Button
                                         href={project.href}
                                         text="View More"
-                                        className="gap-2! px-3! py-2! sm:gap-3! sm:pl-6! sm:pr-4! sm:py-3! bg-diamond-50! text-diamond-900! hover:bg-diamond-400! focus-visible:bg-diamond-400!"
+                                        className="gap-2! px-3! py-2! sm:gap-3! sm:pl-6! sm:pr-4! sm:py-3! bg-paper! text-ink! hover:bg-amber! focus-visible:bg-amber!"
                                     />
                                     <span
                                         aria-hidden
-                                        className="hidden shrink-0 bg-diamond-400 [mask:repeating-linear-gradient(115deg,#000_0_8px,#0000_8px_16px)] sm:block sm:h-4 sm:w-20"
+                                        className="hidden shrink-0 bg-amber [mask:repeating-linear-gradient(115deg,#000_0_8px,#0000_8px_16px)] sm:block sm:h-4 sm:w-20"
                                     />
                                 </div>
                             </div>
@@ -104,7 +104,7 @@ export default function ProjectOverlay({ project, index, total, transition, redu
             <div className="flex items-end justify-between gap-4 sm:gap-6">
                 <p
                     aria-hidden
-                    className={`flex items-center gap-2 font-mono text-label uppercase text-diamond-900/80 transition-opacity duration-500 sm:gap-3 ${
+                    className={`flex items-center gap-2 font-mono text-label uppercase text-ink/80 transition-opacity duration-500 sm:gap-3 ${
                         index === 0 ? "opacity-100" : "opacity-0"
                     }`}
                 >
@@ -125,8 +125,8 @@ export default function ProjectOverlay({ project, index, total, transition, redu
                             <span
                                 className={`block h-1 rounded-full transition-all duration-300 ${
                                     i === index
-                                        ? "w-6 bg-diamond-700 sm:w-8"
-                                        : "w-2 bg-diamond-900/20 group-hover:bg-diamond-900/50 sm:w-3"
+                                        ? "w-6 bg-royal-blue-deep sm:w-8"
+                                        : "w-2 bg-ink/20 group-hover:bg-ink/50 sm:w-3"
                                 }`}
                             />
                         </button>
